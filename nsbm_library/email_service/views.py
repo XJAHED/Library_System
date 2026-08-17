@@ -19,7 +19,7 @@ def send_library_notification(subject, message):
             message,
             EMAIL_HOST_USER,
             emails,
-            fail_silently=True,
+            fail_silently=False,
         )
         
 def start_library_notification(subject, message):

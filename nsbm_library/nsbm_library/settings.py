@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-frf(!&^icy&xpl&8xcu$3xkm-*)+ewc7d84)t&rmjm%jxfbhh0'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = []
 
@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     'studyroom',
     'auth_accounts',
     "corsheaders",
+    'IssueBook',
+    'email_service'
 ]
 
 REST_FRAMEWORK = {
@@ -54,6 +56,11 @@ REST_FRAMEWORK = {
 }
 
 
+AUTHENTICATION_BACKENDS = [
+    'auth_accounts.authentication.EmailBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -62,7 +69,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    
     "corsheaders.middleware.CorsMiddleware",
 ]
 
@@ -135,4 +141,16 @@ STATIC_URL = 'static/'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+AUTH_USER_MODEL = 'auth_accounts.User'
+
+
 CORS_ALLOW_ALL_ORIGINS = True
+
+# crqz jozn dirr reks
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'jmd009837@gmail.com'
+EMAIL_HOST_PASSWORD = 'crqz jozn dirr reks'

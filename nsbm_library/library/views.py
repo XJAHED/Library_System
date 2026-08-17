@@ -81,7 +81,7 @@ class BookViewSet(viewsets.ModelViewSet):
             )
         
             return Response({
-                "message": "Notification started"
+                "message": "Notification successful"
             })
 
     

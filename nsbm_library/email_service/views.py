@@ -3,7 +3,7 @@ from django.core.mail import send_mail
 from rest_framework.decorators import action
 import threading
 from rest_framework.response import Response
-from nsbm_library.settings import EMAIL_HOST_USER
+# from nsbm_library.settings import EMAIL_HOST_USER
 from AddMember.models import *
 import os
 import resend

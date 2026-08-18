@@ -16,11 +16,12 @@ def send_library_notification(subject, message):
 
     print("===== EMAIL FUNCTION STARTED =====")
 
-    emails = list(
-        AddMember.objects.exclude(email='')
-        .values_list('email', flat=True)
-    )
-
+    # emails = list(
+    #     AddMember.objects.exclude(email='')
+    #     .values_list('email', flat=True)
+    # )
+    
+    emails = ["jmd009837@gmail.com"]
     print("EMAIL LIST:", emails)
 
     if not emails:

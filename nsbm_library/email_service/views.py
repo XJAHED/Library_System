@@ -11,31 +11,51 @@ import resend
 
 # # Create your views here.
 
+
 def send_library_notification(subject, message):
-    print("Email function start")
+
+    print("===== EMAIL FUNCTION STARTED =====")
+
     emails = list(
-        AddMember.objects.exclude(email='').values_list('email', flat=True)
+        AddMember.objects.exclude(email='')
+        .values_list('email', flat=True)
     )
-    print("email list :", emails)
-    
+
+    print("EMAIL LIST:", emails)
+
     if not emails:
         print("NO EMAIL FOUND")
         return None
+
+    try:
+        api_key = os.environ.get("RESEND_API_KEY")
+
+        print(
+            "RESEND API KEY FOUND:",
+            bool(api_key)
+        )
+
+        resend.api_key = api_key
+
+        response = resend.Emails.send({
+            "from": "Library System <onboarding@resend.dev>",
+            "to": emails,
+            "subject": subject,
+            "html": f"<p>{message}</p>",
+        })
+
+        print("RESEND RESPONSE:", response)
+
+        return response
+
+    except Exception as e:
+        print("===== RESEND ERROR =====")
+        print(type(e).__name__)
+        print(str(e))
+        raise
     
     
     
-    resend.api_key = os.environ.get("RESEND_API_KEY")
-    response = resend.Emails.send({
-        "from": "Library System <onboarding@resend.dev>",
-        "to": emails,
-        "subject": subject,
-        "html": f"<p>{message}</p>",
-    })
-
-    print("RESEND RESPONSE:", response)
-
-    return response
-
 def start_library_notification(subject, message):
 
     print("===== START LIBRARY NOTIFICATION =====")
